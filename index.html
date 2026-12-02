@@ -40,7 +40,7 @@ chalet(1.0,-17.5,.42,4.65,4.4,3.4,rgb('705643'),1);
 chalet(9.8,-19.2,-.55,5.1,4.8,3.2,rgb('685044'),0);
 chalet(3.0,-29,.24,4.8,4.4,3.2,rgb('635043'),2);
 // Irregular evergreen boughs, built with snow-covered layered, tapered branches.
-function fir(x,z,h,decor=false){local(x,groundY(x,z)-.03,z,rr(0,TAU),()=>{let radius=h*.235;let distant=z< -30||Math.abs(x)>19;let tiers=distant?6:9,branches=distant?7:10;cyl(0,h*.36,0,radius*.14,radius*.035,h*.72,rgb('49362e'),8,0,2);
+function fir(x,z,h,decor=false){local(x,groundY(x,z)-.03,z,rr(0,TAU),()=>{let radius=h*.235;let distant=z< -30||Math.abs(x-roadX(z))>10.5;let tiers=distant?6:9,branches=distant?7:10;cyl(0,h*.36,0,radius*.14,radius*.035,h*.72,rgb('49362e'),8,0,2);
 for(let j=0;j<tiers;j++){let t=j/(tiers-1),y=h*(.16+.76*t),r=radius*Math.pow(1-t*.93,1.2),th=h*(.15-.045*t);let col=mix(rgb('243d41'),rgb('395052'),rr(0,.4));cyl(0,y+th*.52,0,r*.65,.01,th*1.5,col,branches,0,2);
 for(let k=0;k<branches;k++){let a=k*TAU/branches+j*.49+rr(-.12,.12),dir=[Math.cos(a),0,Math.sin(a)],v=[-dir[2],0,dir[0]],reach=r*rr(.87,1.12),width=r*rr(.22,.37),tip=add(mul(dir,reach),[0,y-th*.20,0]),root=[0,y+th*.76,0],mid=add(mul(dir,reach*.56),[0,y+th*.07,0]),l=add(mid,mul(v,width)),rrr=sub(mid,mul(v,width)),ridge=add(mid,[0,th*.30,0]);tri(root,l,ridge,col,0,2);tri(root,ridge,rrr,col,0,2);tri(ridge,l,tip,col,0,2);tri(ridge,tip,rrr,col,0,2);tri(l,rrr,tip,mul(col,.65),0,2);
 let sroot=add(root,[0,th*.035,0]),sr=add(ridge,[0,th*.06,0]),sl=add(mix(ridge,l,.77),[0,th*.06,0]),st=add(mix(ridge,tip,.89),[0,th*.02,0]),su=add(mix(ridge,rrr,.77),[0,th*.06,0]);let nc=mul(C.snow,rr(.84,1.0));tri(sroot,sl,sr,nc,0,1);tri(sroot,sr,su,nc,0,1);tri(sr,sl,st,nc,0,1);tri(sr,st,su,nc,0,1);
