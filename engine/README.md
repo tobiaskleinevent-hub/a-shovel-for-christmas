@@ -20,3 +20,6 @@ ChatGPT Library /Snowfall Engine/Assets/
 
 ## V10 walking build
 Playable: `winter-walk-v10.html`. Clip is embedded and archived as `engine/walk-mixamo.js` (21 samples, 22 core joints). Bind-space retargeting tested offline against the supplied rig, not yet visually verified in a real browser. Walk source: https://kinemiq.app/animations/walk-forwards/ — Universal Animation Library by Quaternius, CC0 1.0. Human model: Mike Alger, CC BY 4.0 (see above). Changes: retargeted motion, runtime shading. The browser reuses V9's IndexedDB model, or fetches `character.glb` from repository root automatically; binary model not yet hosted. Place the original GLB at that path for zero-upload gameplay. V9 remains unchanged. Fast walk replaces run until a real run clip is available.
+
+## V10.1 bundled player
+The original Mike Alger GLB is hosted as 12 validated binary parts in `assets/human-mixamo/` (3,625,292 bytes; SHA-256 `41fd6403464fa58540089ca5b9385fb781c3a004c546789514c58267152febd0`). The V10.1 browser loader joins the bytes, checks the GLB header and SHA-256 where available, then loads the model without user interaction. Model CC BY 4.0, Mike Alger; credit in the game and above. This replaces the earlier manual-upload requirement. Existing V8/V9 files remain untouched.
