@@ -17,3 +17,6 @@ ChatGPT Library /Snowfall Engine/Assets/
 2. Compare feet against world-space movement, test cycle seam and foot locking.
 3. Blend to idle and eventually run with separate authentic clips. Keep camera automatic, no settings menu.
 4. Real browser and iPhone performance/visual checks. Snow effects and multiplayer after movement quality.
+
+## V10 walking build
+Playable: `winter-walk-v10.html`. Clip is embedded and archived as `engine/walk-mixamo.js` (21 samples, 22 core joints). Bind-space retargeting tested offline against the supplied rig, not yet visually verified in a real browser. Walk source: https://kinemiq.app/animations/walk-forwards/ — Universal Animation Library by Quaternius, CC0 1.0. Human model: Mike Alger, CC BY 4.0 (see above). Changes: retargeted motion, runtime shading. The browser reuses V9's IndexedDB model, or fetches `character.glb` from repository root automatically; binary model not yet hosted. Place the original GLB at that path for zero-upload gameplay. V9 remains unchanged. Fast walk replaces run until a real run clip is available.
